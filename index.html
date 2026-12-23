@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#02040b" />
+    <meta name="description" content="ATLAS, a living Earth atlas: live NASA satellite layers, natural events, earthquakes and climate trends on an interactive 3D globe." />
+    <title>ATLAS · Living Earth Atlas</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22ia%22 x1=%226%22 y1=%2250%22 x2=%2258%22 y2=%2214%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%220%22 stop-color=%22%2319e3b1%22 /%3E%3Cstop offset=%22.5%22 stop-color=%22%233fd4ff%22 /%3E%3Cstop offset=%221%22 stop-color=%22%239b6bff%22 /%3E%3C/linearGradient%3E%3CradialGradient id=%22ib%22 cx=%22.38%22 cy=%22.34%22 r=%22.75%22%3E%3Cstop offset=%220%22 stop-color=%22%2314427a%22 /%3E%3Cstop offset=%221%22 stop-color=%22%23050d22%22 /%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2302040b%22 /%3E%3Cg transform=%22translate(6.4 6.4) scale(.8)%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2219%22 fill=%22url(%23ib)%22 /%3E%3Cg fill=%22none%22 stroke=%22%239fdcff%22 stroke-opacity=%22.6%22 stroke-width=%221.2%22%3E%3Cellipse cx=%2232%22 cy=%2232%22 rx=%227.5%22 ry=%2219%22 /%3E%3Cellipse cx=%2232%22 cy=%2232%22 rx=%2214.5%22 ry=%2219%22 /%3E%3Cpath d=%22M32 13v38M13 32h38M15.5 22.5h33M15.5 41.5h33%22 /%3E%3C/g%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2219%22 fill=%22none%22 stroke=%22url(%23ia)%22 stroke-width=%221.8%22 /%3E%3Cellipse cx=%2232%22 cy=%2232%22 rx=%2229%22 ry=%2210%22 transform=%22rotate(-28 32 32)%22 fill=%22none%22 stroke=%22url(%23ia)%22 stroke-opacity=%22.3%22 stroke-width=%221.3%22 /%3E%3Cellipse cx=%2232%22 cy=%2232%22 rx=%2229%22 ry=%2210%22 transform=%22rotate(-28 32 32)%22 fill=%22none%22 stroke=%22url(%23ia)%22 stroke-width=%223%22 stroke-linecap=%22round%22 pathLength=%22100%22 stroke-dasharray=%2238 62%22 /%3E%3Ccircle cx=%2216.5%22 cy=%2248%22 r=%222.8%22 fill=%22%23ffffff%22 /%3E%3C/g%3E%3C/svg%3E" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ATLAS" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://gibs.earthdata.nasa.gov" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+    <link rel="stylesheet" href="atlas.css" />
+  </head>
+  <body class="left-open">
+    <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <symbol id="atlasWord" viewBox="-2 -2 116 24">
+        <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter" stroke-linecap="square">
+          <path d="M1 19 8 1l7 18M4.8 12.6h6.4" />
+          <path d="M24 1h16M32 1v18" />
+          <path d="M50 1v18h13" />
+          <path d="M73 19 80 1l7 18M76.8 12.6h6.4" />
+          <path d="M110.5 4.2C109.2 2.2 107 1 104 1c-3.6 0-6 1.9-6 4.6 0 6 12.4 2.8 12.4 8.8 0 2.8-2.6 4.6-6.4 4.6-3.2 0-5.4-1.3-6.6-3.4" />
+        </g>
+      </symbol>
+    </svg>
+    <div id="loader" role="status" aria-live="polite">
+      <div class="ld">
+        <svg class="mark ld-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="ldA" x1="6" y1="50" x2="58" y2="14" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#19e3b1" /><stop offset=".5" stop-color="#3fd4ff" /><stop offset="1" stop-color="#9b6bff" /></linearGradient>
+            <radialGradient id="ldB" cx=".38" cy=".34" r=".75"><stop offset="0" stop-color="#14427a" /><stop offset="1" stop-color="#050d22" /></radialGradient>
+          </defs>
+          <circle class="mk-body" cx="32" cy="32" r="19" fill="url(#ldB)" />
+          <g class="mk-grid" fill="none" stroke="#9fdcff" stroke-opacity=".6" stroke-width=".9">
+            <ellipse cx="32" cy="32" rx="7.5" ry="19" pathLength="1" />
+            <ellipse cx="32" cy="32" rx="14.5" ry="19" pathLength="1" />
+            <path d="M32 13v38" pathLength="1" /><path d="M13 32h38" pathLength="1" />
+            <path d="M15.5 22.5h33" pathLength="1" /><path d="M15.5 41.5h33" pathLength="1" />
+          </g>
+          <circle class="mk-rim" cx="32" cy="32" r="19" fill="none" stroke="url(#ldA)" stroke-width="1.3" pathLength="1" />
+          <ellipse cx="32" cy="32" rx="29" ry="10" transform="rotate(-28 32 32)" fill="none" stroke="url(#ldA)" stroke-opacity=".25" stroke-width="1" />
+          <ellipse class="mk-sweep" cx="32" cy="32" rx="29" ry="10" transform="rotate(-28 32 32)" fill="none" stroke="url(#ldA)" stroke-width="2.2" stroke-linecap="round" pathLength="100" stroke-dasharray="34 66" />
+        </svg>
+        <h1 class="ld-h1"><svg class="wordmark ld-word" viewBox="-2 -2 116 24" role="img" aria-label="ATLAS"><use href="#atlasWord" /></svg></h1>
+        <p class="tagline">LIVING EARTH</p>
+        <p>Connecting to live Earth observation feeds</p>
+        <ul id="ldList">
+          <li data-k="imagery" data-s="load"><span>NASA GIBS imagery</span><b>loading</b></li>
+          <li data-k="overlay" data-s="load"><span>Data layer</span><b>loading</b></li>
+          <li data-k="eonet" data-s="load"><span>NASA EONET events</span><b>loading</b></li>
+          <li data-k="usgs" data-s="load"><span>USGS earthquakes</span><b>loading</b></li>
+          <li data-k="gistemp" data-s="load"><span>NASA GISTEMP v4</span><b>loading</b></li>
+        </ul>
+        <button class="skip" id="skipLoad" type="button">Enter now</button>
+      </div>
+    </div>
+
+    <div id="stage">
+      <canvas id="globe" aria-label="Interactive 3D globe. Drag to rotate, pinch or scroll to zoom, tap to analyse a place." role="img"></canvas>
+      <div class="mapwrap"><div id="map" aria-label="2D map"></div><div id="map2" aria-label="2D map, date B"></div></div>
+      <div id="divider" role="slider" tabindex="0" aria-label="Comparison divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span>⇆</span></div>
+      <div class="cmp-tag" id="tagA">A</div>
+      <div class="cmp-tag" id="tagB">B</div>
+    </div>
+
+    <header class="topbar">
+      <a class="logo" href="#" id="logo" aria-label="ATLAS home">
+        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="lgA" x1="6" y1="50" x2="58" y2="14" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#19e3b1" /><stop offset=".5" stop-color="#3fd4ff" /><stop offset="1" stop-color="#9b6bff" /></linearGradient>
+            <radialGradient id="lgB" cx=".38" cy=".34" r=".75"><stop offset="0" stop-color="#14427a" /><stop offset="1" stop-color="#050d22" /></radialGradient>
+          </defs>
+          <circle cx="32" cy="32" r="19" fill="url(#lgB)" />
+          <g fill="none" stroke="#9fdcff" stroke-opacity=".6" stroke-width="1.3">
+            <ellipse cx="32" cy="32" rx="7.5" ry="19" /><ellipse cx="32" cy="32" rx="14.5" ry="19" />
+            <path d="M32 13v38M13 32h38M15.5 22.5h33M15.5 41.5h33" />
+          </g>
+          <circle cx="32" cy="32" r="19" fill="none" stroke="url(#lgA)" stroke-width="2" />
+          <ellipse cx="32" cy="32" rx="29" ry="10" transform="rotate(-28 32 32)" fill="none" stroke="url(#lgA)" stroke-opacity=".3" stroke-width="1.4" />
+          <ellipse class="mk-pulse" cx="32" cy="32" rx="29" ry="10" transform="rotate(-28 32 32)" fill="none" stroke="url(#lgA)" stroke-width="3.2" stroke-linecap="round" pathLength="100" stroke-dasharray="38 62" />
+          <circle cx="16.5" cy="48" r="3" fill="#ffffff" />
+        </svg>
+        <span class="logo-txt"><svg class="wordmark" viewBox="-2 -2 116 24" aria-hidden="true"><use href="#atlasWord" /></svg><small>LIVING EARTH</small></span>
+      </a>
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input id="q" type="search" placeholder="Search places…" autocomplete="off" aria-label="Search places" />
+        <ul id="qres" class="glass" role="listbox"></ul>
+      </div>
+      <nav class="tools glass" id="tools" aria-label="Layer categories"></nav>
+      <button class="ibtn cmp-only" type="button" id="qBtn" aria-label="Search places" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></button>
+      <button class="ibtn cmp-only" type="button" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="rtools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button>
+      <div class="right-tools" id="rtools">
+        <div class="seg" role="group" aria-label="View">
+          <button type="button" id="mGlobe" class="on" aria-pressed="true">Globe</button>
+          <button type="button" id="mMap" aria-pressed="false">Map</button>
+        </div>
+        <button class="ibtn" type="button" id="cmpBtn" aria-label="Compare time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M4 6h5v12H4zM15 6h5v12h-5z" /></svg><span class="lbl">Compare</span></button>
+        <button class="ibtn" type="button" id="insBtn" aria-label="Insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" /></svg><span class="lbl">Insights</span></button>
+        <button class="ibtn" type="button" id="refreshBtn" aria-label="Refresh live data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" /></svg><span class="lbl">Refresh</span></button>
+        <button class="ibtn" type="button" id="aboutBtn" aria-label="About"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5v.5" /></svg><span class="lbl">About</span></button>
+      </div>
+    </header>
+
+    <div class="status glass" id="status" aria-live="polite"><i></i><span id="statusTxt">Connecting…</span></div>
+
+    <aside class="panel glass" id="overlays" aria-label="Overlays">
+      <div class="grab" aria-hidden="true"></div>
+      <div class="panel-h">
+        <div><h2>Overlays</h2><p>NASA GIBS satellite layers</p></div>
+        <button class="x" type="button" data-close="left-open" aria-label="Close overlays">✕</button>
+      </div>
+      <div class="panel-b" id="ovList"></div>
+    </aside>
+
+    <aside class="panel glass" id="analysis" aria-label="Region analysis">
+      <div class="grab" aria-hidden="true"></div>
+      <div class="panel-h">
+        <div><h2>Region analysis</h2><p>Live weather, air and 70-year climate</p></div>
+        <button class="x" type="button" data-close="right-open" aria-label="Close analysis">✕</button>
+      </div>
+      <div class="panel-b" id="anBody">
+        <div class="empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+          <p>Tap anywhere on the globe or map to analyse that place.</p>
+        </div>
+      </div>
+    </aside>
+
+    <aside class="panel glass" id="insights" aria-label="Insights">
+      <div class="grab" aria-hidden="true"></div>
+      <div class="panel-h">
+        <div><h2>Insights</h2><p>Computed from live feeds</p></div>
+        <button class="x" type="button" data-close="ins-open" aria-label="Close insights">✕</button>
+      </div>
+      <div class="panel-b">
+        <div class="card">
+          <h4>Global warming <span id="gisSrc">NASA GISTEMP v4</span></h4>
+          <canvas class="stripes" id="stripes" role="img" aria-label="Warming stripes, one stripe per year from 1880, blue for cool years and red for warm years"></canvas>
+          <div class="chartbox"><canvas id="gisChart" role="img" aria-label="Global temperature anomaly by year since 1880"></canvas></div>
+          <p class="src" id="gisNote">Annual mean (J-D) land-ocean anomaly vs 1951–1980, °C.</p>
+        </div>
+        <div class="card"><h4>Quick facts <span id="factTime"></span></h4><div class="facts" id="facts"><div class="skel"></div><div class="skel"></div></div></div>
+        <div class="card"><h4>Open natural events <span>NASA EONET</span></h4><ul class="evlist" id="evCounts"><li><div class="skel" style="width:100%"></div></li></ul></div>
+        <div class="card"><h4>Strongest earthquake this week <span>USGS</span></h4><div id="bigQuake"><div class="skel"></div></div></div>
+      </div>
+    </aside>
+
+    <aside class="panel glass" id="compare" aria-label="Compare time">
+      <div class="grab" aria-hidden="true"></div>
+      <div class="panel-h">
+        <div><h2>Compare time</h2><p>Swipe two dates over one region</p></div>
+        <button class="x" type="button" id="cmpClose" aria-label="Close compare">✕</button>
+      </div>
+      <div class="panel-b">
+        <div class="seg" role="group" aria-label="Compare mode" id="cmpMode" style="width:max-content">
+          <button type="button" data-m="swipe" class="on">Swipe</button>
+          <button type="button" data-m="side">Side by side</button>
+          <button type="button" data-m="diff">Difference</button>
+        </div>
+        <div class="field"><label for="cmpLayer">Layer</label><select id="cmpLayer"></select></div>
+        <div class="two">
+          <div class="field"><label for="cmpA">Date A</label><input type="date" id="cmpA" /></div>
+          <div class="field"><label for="cmpB">Date B</label><input type="date" id="cmpB" /></div>
+        </div>
+        <div class="two" style="margin-top:10px">
+          <button class="btn primary" type="button" id="cmpRun">Compare view</button>
+          <button class="btn" type="button" id="cmpAuto">Auto-compare layer</button>
+        </div>
+        <div id="diffOut" class="diffstat" aria-live="polite"></div>
+        <div class="group"><h3>Presets</h3><div class="presets" id="presets"></div></div>
+        <p class="src">Region is the current map view. Difference fetches both dates as images for that view and computes a per-pixel colour distance heatmap in your browser.</p>
+      </div>
+    </aside>
+
+    <footer class="timeline glass" id="timeline" aria-label="Timeline">
+      <button class="ibtn mob-only" type="button" id="layersBtn" aria-label="Layers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 9 5-9 5-9-5 9-5zM3 13l9 5 9-5" /></svg></button>
+      <div class="tl-date"><b id="tlDate">—</b><small id="tlSub">finding latest imagery…</small></div>
+      <div class="tl-track">
+        <input type="range" id="tlRange" min="0" max="100" value="100" step="1" aria-label="Date" />
+        <div class="tl-ticks" id="tlTicks" aria-hidden="true"></div>
+      </div>
+      <div class="tl-ctrls">
+        <select id="tlStep" aria-label="Play step"><option value="day">Day by day</option><option value="month">Month by month</option><option value="year">Year by year</option></select>
+        <button class="play" type="button" id="playBtn" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z" /></svg></button>
+        <button class="latest" type="button" id="latestBtn">LATEST</button>
+      </div>
+      <button class="ibtn mob-only" type="button" id="tlMore" aria-label="Show date slider" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 15 6-6 6 6" /></svg></button>
+    </footer>
+
+    <div class="pop glass" id="pop" role="dialog" aria-label="Event details">
+      <button class="x" type="button" id="popX" aria-label="Close">✕</button>
+      <div id="popBody"></div>
+    </div>
+
+    <div class="modal" id="about" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+      <div class="modal-card glass">
+        <div class="panel-h">
+          <div><h2 id="aboutTitle">About ATLAS</h2><p>A living Earth atlas, built as a computer science portfolio project</p></div>
+          <button class="x" type="button" id="aboutX" aria-label="Close about">✕</button>
+        </div>
+        <div class="panel-b">
+          <h3>Goal</h3>
+          <p>ATLAS turns open Earth observation data into something anyone can explore: pick a layer, scrub through 25 years of satellite imagery, and tap any place to see its live weather, air quality and how its climate has changed since 1950. Every number on screen is fetched live from public scientific sources each time the app opens.</p>
+          <h3>System architecture</h3>
+          <div class="arch" aria-label="Data flows from public sources into a browser data layer, then into visualizations">
+            <div class="col"><h5>Sources</h5><div class="node">NASA GIBS WMS / WMTS</div><div class="node">Hansen GFC tiles</div><div class="node">Open-Meteo APIs</div><div class="node">NASA EONET · USGS</div><div class="node">NASA GISTEMP v4</div></div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="col"><h5>Browser data layer</h5><div class="node core">Fetch + retry + in-memory cache</div><div class="node core">Latest-date discovery</div><div class="node core">Refresh every 15 min</div><div class="node core">Trends · pixel diff</div></div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="col"><h5>Visualizations</h5><div class="node">Three.js globe</div><div class="node">Leaflet 2D map</div><div class="node">Compare swipe / diff</div><div class="node">Chart.js analysis</div><div class="node">Insights</div></div>
+          </div>
+          <h3>Data sources</h3>
+          <ul>
+            <li><a href="https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api" target="_blank" rel="noopener">NASA GIBS</a>: MODIS Terra, VIIRS SNPP, GHRSST MUR, OMI, SMAP, GPM IMERG, SEDAC GPW imagery and colormaps.</li>
+            <li><a href="https://glad.earthengine.app/view/global-forest-change" target="_blank" rel="noopener">Hansen/UMD/Google/USGS/NASA Global Forest Change v1.12</a>: tree cover loss 2001–2024.</li>
+            <li><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>: forecast, air quality (CAMS), ERA5 historical archive and geocoding.</li>
+            <li><a href="https://eonet.gsfc.nasa.gov/" target="_blank" rel="noopener">NASA EONET v3</a>: open natural events.</li>
+            <li><a href="https://earthquake.usgs.gov/earthquakes/feeds/" target="_blank" rel="noopener">USGS</a>: M4.5+ earthquakes, past 7 days.</li>
+            <li><a href="https://data.giss.nasa.gov/gistemp/" target="_blank" rel="noopener">NASA GISTEMP v4</a>: global land-ocean temperature anomaly.</li>
+            <li><a href="https://www.bigdatacloud.com/free-api/free-reverse-geocode-to-city-api" target="_blank" rel="noopener">BigDataCloud</a>: place names for tapped points.</li>
+          </ul>
+          <h3>Methods</h3>
+          <ul>
+            <li><b>Latest imagery:</b> each layer is requested for yesterday, then one day back at a time for up to 10 days; an empty response (a tiny transparent image) means that day is not processed yet.</li>
+            <li><b>Climate trend:</b> daily ERA5 values since 1950 are averaged into complete years; the trend is an ordinary least-squares line, reported per decade. "Warming since the 1950s" is the last 10 complete years minus the 1950–1959 mean.</li>
+            <li><b>Layer value:</b> the pixel under the tap is read from the layer image and shown as a swatch to compare with the layer's legend.</li>
+            <li><b>Freshness:</b> every feed is fetched when the app opens, again every 15 minutes while it stays open, and on demand with Refresh. GISTEMP ships as a bundled copy of the NASA file, which NASA's server does not let browsers read directly.</li>
+            <li><b>Difference:</b> both dates are drawn to canvases and compared pixel by pixel (RGB distance), shown as a heatmap with the share of changed pixels.</li>
+          </ul>
+          <h3>Limitations</h3>
+          <ul>
+            <li>Imagery is a visualization, not raw science data: values read from colours are approximate, and legends are descriptive scales.</li>
+            <li>Single-day true colour images include clouds; some layers have gaps, and recent night lights or older NDVI dates may be empty.</li>
+            <li>ERA5 reanalysis at a single grid cell is a model estimate; the Open-Meteo archive is rate-limited, so results are cached per location.</li>
+            <li>The globe texture is about 9 km per pixel; zoom into the 2D map for full-resolution tiles.</li>
+          </ul>
+          <h3>Tech stack</h3>
+          <div class="chips"><span>HTML · CSS · JavaScript</span><span>Three.js (WebGL)</span><span>Leaflet</span><span>Chart.js</span><span>Canvas 2D pixel analysis</span><span>OGC WMS / WMTS</span><span>REST / GeoJSON</span><span>Installable PWA</span></div>
+          <h3>Production plan</h3>
+          <p>This version runs serverless, entirely in the browser. The production plan adds a Python/Django API for caching and scheduled ingestion, Google Earth Engine for server-side raster analysis (true NDVI and forest-loss statistics per region), and Mapbox for vector basemaps and faster tiles.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+    <div class="spinner glass" id="spinner">loading imagery…</div>
+    <p class="credit" id="credit">Imagery: NASA GIBS / EOSDIS</p>
+
+    <script type="text/csv" id="gistemp-data" src="gistemp_global.csv"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="chart.js"></script>
+    <script src="atlas-data.js"></script>
+    <script src="atlas-globe.js"></script>
+    <script src="atlas-map.js"></script>
+    <script src="atlas-ui.js"></script>
+    <script>
+      if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+        window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+      }
+    </script>
+  </body>
+</html>
