@@ -1,4 +1,4 @@
-# 🌍 ATLAS · Living Earth
+# ATLAS · Living Earth
 
 **A living Earth atlas in your browser.**
 Live NASA satellite layers, natural events, earthquakes and climate trends on an interactive 3D globe. Scrub through 25 years of imagery, compare two dates side by side, and tap any place on Earth to see its weather, air quality and how its climate has changed since 1950.
@@ -7,7 +7,7 @@ Live NASA satellite layers, natural events, earthquakes and climate trends on an
 
 ---
 
-## ✨ Features
+## Features
 
 - **3D globe and 2D map.** A WebGL globe you can drag, pinch and zoom, and a full-resolution Leaflet map for close-ups.
 - **Satellite layers.** 13 data overlays from NASA GIBS and Global Forest Change on top of true colour imagery, each with its legend, opacity and description.
@@ -23,7 +23,7 @@ Live NASA satellite layers, natural events, earthquakes and climate trends on an
 
 ---
 
-## 🛰 Layers
+## Layers
 
 | Group | Layers |
 |---|---|
@@ -35,7 +35,7 @@ Live NASA satellite layers, natural events, earthquakes and climate trends on an
 
 ---
 
-## 📱 Responsive layout
+## Responsive layout
 
 | Screen | Layout |
 |---|---|
@@ -48,7 +48,7 @@ Touch targets are at least 44 px, safe areas on notched phones are respected, an
 
 ---
 
-## 🚀 Run it locally
+## Run it locally
 
 No build step and no install. Serve the folder over HTTP (the service worker and data files need it):
 
@@ -61,7 +61,7 @@ Opening `index.html` directly also works, but offline caching is turned off in t
 
 ---
 
-## 🌐 Deploy for free
+## Deploy for free
 
 The app is fully static, so any static host works.
 
@@ -74,7 +74,7 @@ The app is fully static, so any static host works.
 
 ---
 
-## ⚙️ How it works
+## How it works
 
 ```
 Sources                      Browser data layer               Visualizations
@@ -93,7 +93,7 @@ NASA GISTEMP v4        ─┘                                    └─ Insights
 
 ---
 
-## 🗂 Project structure
+## Project structure
 
 ```
 index.html            layout, panels and the About dialog
@@ -112,7 +112,7 @@ icon.svg              app icon
 
 ---
 
-## 📚 Data sources
+## Data sources
 
 - [NASA GIBS](https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api): MODIS, VIIRS, GHRSST MUR, OMI, SMAP, GPM IMERG and SEDAC imagery
 - [Global Forest Change v1.12](https://glad.earthengine.app/view/global-forest-change) (Hansen/UMD/Google/USGS/NASA): tree cover loss 2001–2024
@@ -124,14 +124,14 @@ icon.svg              app icon
 
 ---
 
-## ⚠️ Limitations
+## Limitations
 
 - Imagery is a visualization, not raw science data, so values read from colours are approximate.
 - Single-day true colour images include clouds, and some layers have gaps on certain dates.
 - ERA5 at a single grid cell is a model estimate; the Open-Meteo archive is rate-limited, so results are cached per location.
 - The globe texture is about 9 km per pixel; zoom into the 2D map for full resolution.
 
-## 🛣 Roadmap
+## Roadmap
 
 - A Python/Django API for caching and scheduled ingestion
 - Google Earth Engine for server-side raster statistics (NDVI and forest loss per region)
